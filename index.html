@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lina Travel - Agence de Voyage Tunisie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e3a5f',900:'#0f2440' },
+                        gold: { 400:'#fbbf24',500:'#f59e0b',600:'#d97706' },
+                        sand: { 100:'#fef3c7',200:'#fde68a',300:'#fcd34d' }
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-body bg-gray-50 text-gray-800">
+
+    ======= Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-primary-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="showSection('home')">
+                    <i data-lucide="plane" class="w-8 h-8 text-gold-500"></i>
+                    <span class="font-display text-2xl font-bold text-white">Lina<span class="text-gold-400">Travel</span></span>
+                </div>
+                <div class="hidden lg:flex items-center gap-8">
+                    <a onclick="showSection('home')" class="nav-link cursor-pointer text-white/90 hover:text-gold-400 transition font-medium">Accueil</a>
+                    <a onclick="showSection('hotels')" class="nav-link cursor-pointer text-white/90 hover:text-gold-400 transition font-medium">Hôtels</a>
+                    <a onclick="showSection('voyages')" class="nav-link cursor-pointer text-white/90 hover:text-gold-400 transition font-medium">🌍 Voyages</a>
+                    <a onclick="showSection('billetelie')" class="nav-link cursor-pointer text-white/90 hover:text-gold-400 transition font-medium">Billetterie</a>
+                    <a onclick="showSection('services')" class="nav-link cursor-pointer text-white/90 hover:text-gold-400 transition font-medium">Services</a>
+                    <a onclick="showSection('contact')" class="nav-link cursor-pointer text-white/90 hover:text-gold-400 transition font-medium">Contact</a>
+                    <button onclick="showSection('login')" class="bg-gold-500 hover:bg-gold-600 text-primary-900 font-semibold px-5 py-2 rounded-lg transition" id="navAuthBtn">
+                        <i data-lucide="user" class="w-4 h-4 inline mr-1"></i> <span id="navAuthText">Connexion</span>
+                    </button>
+                </div>
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-white">
+                    <i data-lucide="menu" class="w-6 h-6" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+        ======= Mobile Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-primary-900/95 backdrop-blur-md">
+            <div class="px-4 py-4 space-y-3">
+                <a onclick="showSection('home');toggleMobileMenu()" class="block text-white/90 hover:text-gold-400 cursor-pointer py-2 font-medium">Accueil</a>
+                <a onclick="showSection('hotels');toggleMobileMenu()" class="block text-white/90 hover:text-gold-400 cursor-pointer py-2 font-medium">Hôtels</a>
+                <a onclick="showSection('voyages');toggleMobileMenu()" class="block text-white/90 hover:text-gold-400 cursor-pointer py-2 font-medium">🌍 Voyages Organisés</a>
+                <a onclick="showSection('billetelie');toggleMobileMenu()" class="block text-white/90 hover:text-gold-400 cursor-pointer py-2 font-medium">Billetterie</a>
+                <a onclick="showSection('services');toggleMobileMenu()" class="block text-white/90 hover:text-gold-400 cursor-pointer py-2 font-medium">Services</a>
+                <a onclick="showSection('contact');toggleMobileMenu()" class="block text-white/90 hover:text-gold-400 cursor-pointer py-2 font-medium">Contact</a>
+                <button onclick="showSection('login');toggleMobileMenu()" class="w-full bg-gold-500 hover:bg-gold-600 text-primary-900 font-semibold px-5 py-2 rounded-lg transition">
+                    <i data-lucide="user" class="w-4 h-4 inline mr-1"></i> <span id="mobileNavAuthText">Connexion</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    ======= ==================== HOME SECTION ==================== -->
+    <section id="section-home" class="section-page">
+        ======= Hero -->
+        <div class="relative min-h-screen flex items-center overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900"></div>
+            <div class="absolute inset-0 opacity-20" style="background-image: url('images/hero/hero-bg.jpg'); background-size:cover; background-position:center;" onerror="this.style.backgroundImage='url(http://static.photos/nature/1200x630/5)'"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-primary-900/80"></div>
+            <!-- Decorative elements -->
+            <div class="absolute top-20 right-10 w-72 h-72 bg-gold-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 left-10 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl"></div>
+            
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-6">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-gold-400"></i>
+                            <span class="text-gold-400 text-sm font-medium">Votre voyage commence ici</span>
+                        </div>
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-tight mb-6">
+                            Découvrez la <span class="text-gold-400">Tunisie</span> avec Lina Travel
+                        </h1>
+                        <p class="text-lg text-white/70 mb-8 max-w-xl mx-auto lg:mx-0">
+                            Des hôtels de rêve, des billets aux meilleurs prix et un service client exceptionnel. Votre aventure tunisienne commence avec nous.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <button onclick="showSection('hotels')" class="bg-gold-500 hover:bg-gold-600 text-primary-900 font-bold px-8 py-4 rounded-xl transition transform hover:scale-105 shadow-lg shadow-gold-500/25">
+                                <i data-lucide="building-2" class="w-5 h-5 inline mr-2"></i> Réserver un Hôtel
+                            </button>
+                            <button onclick="showSection('billetelie')" class="border-2 border-white/30 hover:border-gold-400 text-white hover:text-gold-400 font-semibold px-8 py-4 rounded-xl transition">
+                                <i data-lucide="ticket" class="w-5 h-5 inline mr-2"></i> Billetterie
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hidden lg:block">
+                        <div class="relative">
+                            <div class="absolute -inset-4 bg-gradient-to-r from-gold-500/20 to-primary-500/20 rounded-3xl blur-2xl"></div>
+                            <img src="images/hero/hero-main.jpg" alt="Tunisie" class="relative rounded-3xl shadow-2xl border border-white/10 w-full object-cover h-96" onerror="handleImageError(this,'travel','640x360')">
+                            <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                    <i data-lucide="check-circle" class="w-6 h-6 text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-800">2,500+</p>
+                                    <p class="text-sm text-gray-500">Clients satisfaits</p>
+                                </div>
+                            </div>
+                            <div class="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center">
+                                    <i data-lucide="star" class="w-6 h-6 text-gold-500"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-800">4.9/5</p>
+                                    <p class="text-sm text-gray-500">Note moyenne</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+                <i data-lucide="chevron-down" class="w-8 h-8 text-white/50"></i>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="bg-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-primary-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="building-2" class="w-8 h-8 text-primary-600"></i>
+                        </div>
+                        <p class="text-3xl font-bold text-primary-800" id="stat1">0</p>
+                        <p class="text-gray-500 mt-1">Hôtels partenaires</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gold-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="users" class="w-8 h-8 text-gold-600"></i>
+                        </div>
+                        <p class="text-3xl font-bold text-primary-800" id="stat2">0</p>
+                        <p class="text-gray-500 mt-1">Clients heureux</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="map-pin" class="w-8 h-8 text-green-600"></i>
+                        </div>
+                        <p class="text-3xl font-bold text-primary-800">15+</p>
+                        <p class="text-gray-500 mt-1">Destinations</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="headphones" class="w-8 h-8 text-red-500"></i>
+                        </div>
+                        <p class="text-3xl font-bold text-primary-800">24/7</p>
+                        <p class="text-gray-500 mt-1">Service client</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Destinations -->
+        <div class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <span class="text-gold-600 font-semibold text-sm tracking-wider uppercase">Populaires</span>
+                    <h2 class="font-display text-3xl lg:text-4xl font-bold text-primary-900 mt-2">Destinations Préférées</h2>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="popularDestinations"></div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <span class="text-gold-600 font-semibold text-sm tracking-wider uppercase">Témoignages</span>
+                    <h2 class="font-display text-3xl lg:text-4xl font-bold text-primary-900 mt-2">Ce que disent nos clients</h2>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition">
+                        <div class="flex text-gold-400 mb-4">
+                            <i data-lucide="star" class="w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6">"Séjour magnifique à Hammamet! L'hôtel était parfait et le service de Lina Travel impeccable. Je recommande vivement!"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center"><i data-lucide="user" class="w-5 h-5 text-primary-600"></i></div>
+                            <div><p class="font-semibold">Sophie Martin</p><p class="text-sm text-gray-500">Paris, France</p></div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition">
+                        <div class="flex text-gold-400 mb-4">
+                            <i data-lucide="star" class="w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6">"Des prix imbattables pour des hôtels de qualité. La réservation était simple et rapide. Merci Lina Travel!"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center"><i data-lucide="user" class="w-5 h-5 text-primary-600"></i></div>
+                            <div><p class="font-semibold">Ahmed Ben Ali</p><p class="text-sm text-gray-500">Tunis, Tunisie</p></div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition">
+                        <div class="flex text-gold-400 mb-4">
+                            <i data-lucide="star" class="w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i><i data-lucide="star" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6">"Le service billetterie est excellent! Billets d'avion réservés en quelques clics. Lina Travel est devenue mon agence préférée."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center"><i data-lucide="user" class="w-5 h-5 text-primary-600"></i></div>
+                            <div><p class="font-semibold">Marie Dupont</p><p class="text-sm text-gray-500">Lyon, France</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HOTELS SECTION ==================== -->
+    <section id="section-hotels" class="section-page hidden pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center mb-10">
+                <span class="text-gold-600 font-semibold text-sm tracking-wider uppercase">Hébergement</span>
+                <h2 class="font-display text-3xl lg:text-4xl font-bold text-primary-900 mt-2">Hôtels en Tunisie</h2>
+                <p class="text-gray-500 mt-3 max-w-2xl mx-auto">Trouvez l'hôtel idéal pour votre séjour parmi notre sélection d'établissements de qualité</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Ville</label>
+                        <select id="filterCity" onchange="filterHotels()" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition">
+                            <option value="">Toutes les villes</option>
+                            <option>Tunis</option><option>Hammamet</option><option>Sousse</option>
+                            <option>Djerba</option><option>Monastir</option><option>Tozeur</option><option>Tabarka</option><option>Mahdia</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Étoiles</label>
+                        <select id="filterStars" onchange="filterHotels()" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition">
+                            <option value="">Tous</option>
+                            <option value="5">5 Étoiles</option><option value="4">4 Étoiles</option><option value="3">3 Étoiles</option><option value="2">2 Étoiles</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Prix max / nuit</label>
+                        <input type="range" id="filterPrice" min="0" max="500" value="500" oninput="document.getElementById('priceValue').textContent=this.value+' DT';filterHotels()" class="w-full mt-3 accent-primary-600">
+                        <span id="priceValue" class="text-sm text-primary-600 font-medium">500 DT</span>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">🏷️ Promos uniquement</label>
+                        <label class="flex items-center gap-3 mt-3 cursor-pointer">
+                            <input type="checkbox" id="filterPromo" onchange="filterHotels()" class="w-5 h-5 accent-gold-500 rounded">
+                            <span class="text-sm font-medium text-gold-700">Voir les promotions</span>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Rechercher</label>
+                        <div class="relative">
+                            <i data-lucide="search" class="w-5 h-5 absolute left-3 top-3.5 text-gray-400"></i>
+                            <input type="text" id="filterSearch" oninput="filterHotels()" placeholder="Nom d'hôtel..." class="w-full border border-gray-200 rounded-xl pl-10 pr-4 py-3 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hotels Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="hotelsGrid"></div>
+            <div id="noHotelsMsg" class="hidden text-center py-16">
+                <i data-lucide="search-x" class="w-16 h-16 text-gray-300 mx-auto mb-4"></i>
+                <p class="text-gray-500 text-lg">Aucun hôtel trouvé avec ces critères</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BILLETTELIE SECTION ==================== -->
+    <section id="section-billetelie" class="section-page hidden pt-24">
+        <div class="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900 py-16 mb-8 -mt-1">
+            <div class="absolute inset-0 opacity-10" style="background-image: url('http://static.photos/travel/1200x630/22'); background-size:cover;"></div>
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="font-display text-3xl lg:text-4xl font-bold text-white mb-4">Service Billetterie</h2>
+                <p class="text-white/70 max-w-2xl mx-auto">Réservez vos billets d'avion, de train et de bus aux meilleurs prix</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <!-- Search Form -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 mb-10 -mt-12 relative z-20">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Départ</label>
+                        <select id="billetFrom" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                            <option>Tunis</option><option>Paris</option><option>Marseille</option><option>Lyon</option><option>Montréal</option><option>Istanbul</option><option>Dubai</option><option>Rome</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Arrivée</label>
+                        <select id="billetTo" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                            <option>Tunis</option><option>Paris</option><option>Marseille</option><option>Lyon</option><option>Montréal</option><option>Istanbul</option><option>Dubai</option><option>Rome</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Date aller</label>
+                        <input type="date" id="billetDate" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Type</label>
+                        <select id="billetType" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                            <option value="avion">✈️ Avion</option><option value="train">🚂 Train</option><option value="bus">🚌 Bus</option>
+                        </select>
+                    </div>
+                    <button onclick="searchBillets()" class="bg-gold-500 hover:bg-gold-600 text-primary-900 font-bold px-6 py-3 rounded-xl transition">
+                        <i data-lucide="search" class="w-5 h-5 inline mr-1"></i> Rechercher
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div id="billetsResults" class="space-y-4"></div>
+            <div id="noBilletsMsg" class="hidden text-center py-16">
+                <i data-lucide="ticket" class="w-16 h-16 text-gray-300 mx-auto mb-4"></i>
+                <p class="text-gray-500 text-lg">Recherchez des billets pour voir les résultats</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="section-services" class="section-page hidden pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center mb-14">
+                <span class="text-gold-600 font-semibold text-sm tracking-wider uppercase">Nos Services</span>
+                <h2 class="font-display text-3xl lg:text-4xl font-bold text-primary-900 mt-2">Service Clientèle</h2>
+                <p class="text-gray-500 mt-3 max-w-2xl mx-auto">Nous sommes à votre disposition pour vous accompagner dans toutes vos démarches</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-primary-50 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="phone" class="w-7 h-7 text-primary-600"></i></div>
+                    <h3 class="font-display text-xl font-bold text-primary-900 mb-3">Assistance Téléphonique</h3>
+                    <p class="text-gray-500 mb-4">Notre équipe est disponible 24h/24 et 7j/7 pour répondre à toutes vos questions.</p>
+                    <p class="text-primary-600 font-semibold">+216 71 123 456</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-gold-500/10 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="mail" class="w-7 h-7 text-gold-600"></i></div>
+                    <h3 class="font-display text-xl font-bold text-primary-900 mb-3">Support par Email</h3>
+                    <p class="text-gray-500 mb-4">Envoyez-nous un email et nous vous répondrons dans les plus brefs délais.</p>
+                    <p class="text-primary-600 font-semibold">contact@linatravel.tn</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="message-circle" class="w-7 h-7 text-green-600"></i></div>
+                    <h3 class="font-display text-xl font-bold text-primary-900 mb-3">Chat en Direct</h3>
+                    <p class="text-gray-500 mb-4">Discutez en temps réel avec nos conseillers pour une assistance immédiate.</p>
+                    <button onclick="openChat()" class="text-green-600 font-semibold hover:underline">Démarrer le chat →</button>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="shield-check" class="w-7 h-7 text-purple-600"></i></div>
+                    <h3 class="font-display text-xl font-bold text-primary-900 mb-3">Assurance Voyage</h3>
+                    <p class="text-gray-500 mb-4">Profitez de notre assurance voyage complète pour partir l'esprit tranquille.</p>
+                    <p class="text-purple-600 font-semibold">À partir de 25 DT</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="undo-2" class="w-7 h-7 text-red-500"></i></div>
+                    <h3 class="font-display text-xl font-bold text-primary-900 mb-3">Annulation Flexible</h3>
+                    <p class="text-gray-500 mb-4">Annulation gratuite jusqu'à 48h avant l'arrivée sur la plupart de nos offres.</p>
+                    <p class="text-red-500 font-semibold">Conditions applicables</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6"><i data-lucide="car" class="w-7 h-7 text-blue-600"></i></div>
+                    <h3 class="font-display text-xl font-bold text-primary-900 mb-3">Transfert Aéroport</h3>
+                    <p class="text-gray-500 mb-4">Service de transfert privé depuis/vers l'aéroport vers votre hôtel.</p>
+                    <p class="text-blue-600 font-semibold">À partir de 40 DT</p>
+                </div>
+            </div>
+
+            <!-- Client Reviews / Avis -->
+            <div class="mb-16">
+                <div class="text-center mb-10">
+                    <span class="text-gold-600 font-semibold text-sm tracking-wider uppercase">Témoignages</span>
+                    <h3 class="font-display text-2xl lg:text-3xl font-bold text-primary-900 mt-2">Avis de nos Clients</h3>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8" id="avisGrid"></div>
+                
+                <!-- Add Review Form -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 max-w-2xl mx-auto">
+                    <h4 class="font-display text-xl font-bold text-primary-900 mb-4">⭐ Donnez votre avis</h4>
+                    <form onsubmit="submitAvis(event)">
+                        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Votre nom</label>
+                                <input type="text" id="avisNom" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none" placeholder="Votre nom complet">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Type d'avis</label>
+                                <select id="avisType" onchange="toggleAvisHotel()" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                                    <option value="service">🛎️ Service Client</option>
+                                    <option value="hotel">🏨 Hôtel</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="avisHotelSelect" class="mb-4 hidden">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Hôtel</label>
+                            <select id="avisHotelId" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                                <option value="">Sélectionnez un hôtel</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Commentaire</label>
+                            <textarea id="avisCommentaire" rows="3" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none resize-none" placeholder="Partagez votre expérience..."></textarea>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="text-center">
+                                <label class="block text-xs font-medium text-gray-700 mb-2">Service</label>
+                                <div class="flex justify-center gap-1" id="starsService">
+                                    <button type="button" onclick="setRating('starsService',1)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                    <button type="button" onclick="setRating('starsService',2)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                    <button type="button" onclick="setRating('starsService',3)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                    <button type="button" onclick="setRating('starsService',4)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                    <button type="button" onclick="setRating('starsService',5)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <label class="block text-xs font-medium text-gray-700 mb-2">Qualité/Prix</label>
+                                <div class="flex justify-center gap-1" id="starsQualite">
+                                    <button type="button" onclick="setRating('starsQualite',1)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                    <button type="button" onclick="setRating('starsQualite',2)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                    <button type="button" onclick="setRating('starsQualite',3)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                    <button type="button" onclick="setRating('starsQualite',4)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                    <button type="button" onclick="setRating('starsQualite',5)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <label class="block text-xs font-medium text-gray-700 mb-2">Global</label>
+                                <div class="flex justify-center gap-1" id="starsGlobal">
+                                    <button type="button" onclick="setRating('starsGlobal',1)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                    <button type="button" onclick="setRating('starsGlobal',2)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                    <button type="button" onclick="setRating('starsGlobal',3)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                    <button type="button" onclick="setRating('starsGlobal',4)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                    <button type="button" onclick="setRating('starsGlobal',5)" class="text-gray-300 hover:text-gold-500 text-2xl">★</button>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="ratingService" value="5">
+                        <input type="hidden" id="ratingQualite" value="5">
+                        <input type="hidden" id="ratingGlobal" value="5">
+                        <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-primary-900 font-bold py-3 rounded-xl transition">
+                            <i data-lucide="send" class="w-5 h-5 inline mr-2"></i> Envoyer mon avis
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="max-w-3xl mx-auto">
+                <h3 class="font-display text-2xl font-bold text-primary-900 mb-8 text-center">Questions Fréquentes</h3>
+                <div class="space-y-4" id="faqContainer"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="section-contact" class="section-page hidden pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center mb-14">
+                <span class="text-gold-600 font-semibold text-sm tracking-wider uppercase">Contact</span>
+                <h2 class="font-display text-3xl lg:text-4xl font-bold text-primary-900 mt-2">Contactez-nous</h2>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div>
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+                        <h3 class="font-display text-xl font-bold text-primary-900 mb-6">Envoyez-nous un message</h3>
+                        <form onsubmit="submitContact(event)">
+                            <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Nom</label>
+                                    <input type="text" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                    <input type="email" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Sujet</label>
+                                <select class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                                    <option>Réservation hôtel</option><option>Billetterie</option><option>Réclamation</option><option>Autre</option>
+                                </select>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                <textarea rows="5" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-primary-900 font-bold py-3 rounded-xl transition">
+                                <i data-lucide="send" class="w-5 h-5 inline mr-2"></i> Envoyer
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-primary-900 rounded-2xl p-8 text-white">
+                        <h3 class="font-display text-xl font-bold mb-6">Informations</h3>
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="map-pin" class="w-5 h-5 text-gold-400"></i></div>
+                                <div><p class="font-medium">Adresse</p><p class="text-white/70 text-sm">Route Aéroport Oued Chaabouni km 3.5, Sfax</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="phone" class="w-5 h-5 text-gold-400"></i></div>
+                                <div><p class="font-medium">Téléphone</p><p class="text-white/70 text-sm">+216 28 201 2035</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="message-circle" class="w-5 h-5 text-gold-400"></i></div>
+                                <div><p class="font-medium">WhatsApp</p><p class="text-white/70 text-sm">+216 51 521 112</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="mail" class="w-5 h-5 text-gold-400"></i></div>
+                                <div><p class="font-medium">Email</p><p class="text-white/70 text-sm">contact@linatravel.tn</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="clock" class="w-5 h-5 text-gold-400"></i></div>
+                                <div><p class="font-medium">Horaires</p><p class="text-white/70 text-sm">Lun - Sam: 8h00 - 20h00<br>Dimanche: 9h00 - 17h00</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gold-500/10 rounded-2xl p-8 border border-gold-500/20">
+                        <h3 class="font-display text-xl font-bold text-primary-900 mb-3">📱 Contactez-nous sur WhatsApp</h3>
+                        <p class="text-gray-600 mb-4 text-sm">Réponse rapide et personnalisée via WhatsApp :</p>
+                        <p class="text-2xl font-bold text-primary-800">+216 51 521 112</p>
+                        <a href="https://wa.me/21651521112" target="_blank" class="inline-flex items-center gap-2 mt-4 bg-green-500 hover:bg-green-600 text-white font-semibold px-5 py-2 rounded-lg transition text-sm">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> Envoyer un message
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LOGIN SECTION ==================== -->
+    <section id="section-login" class="section-page hidden pt-24">
+        <div class="min-h-screen flex items-center justify-center px-4 py-16">
+            <div class="w-full max-w-md">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-primary-900 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="shield" class="w-8 h-8 text-gold-400"></i>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold text-primary-900">Administration</h2>
+                    <p class="text-gray-500 mt-2">Connectez-vous pour accéder au tableau de bord</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+                    <form onsubmit="handleLogin(event)">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Identifiant</label>
+                            <div class="relative">
+                                <i data-lucide="user" class="w-5 h-5 absolute left-3 top-3.5 text-gray-400"></i>
+                                <input type="text" id="loginUser" value="admin" class="w-full border border-gray-200 rounded-xl pl-10 pr-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mot de passe</label>
+                            <div class="relative">
+                                <i data-lucide="lock" class="w-5 h-5 absolute left-3 top-3.5 text-gray-400"></i>
+                                <input type="password" id="loginPass" value="admin123" class="w-full border border-gray-200 rounded-xl pl-10 pr-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                            </div>
+                        </div>
+                        <div id="loginError" class="hidden bg-red-50 text-red-600 text-sm rounded-lg p-3 mb-4"></div>
+                        <button type="submit" class="w-full bg-primary-800 hover:bg-primary-900 text-white font-bold py-3 rounded-xl transition">
+                            <i data-lucide="log-in" class="w-5 h-5 inline mr-2"></i> Se Connecter
+                        </button>
+                    </form>
+                    <p class="text-center text-sm text-gray-400 mt-4">Local: admin / admin123 | Serveur: Skalina / ilndodo</p>
+                </div>
+                <button onclick="showSection('home')" class="block mx-auto mt-6 text-primary-600 hover:underline text-sm">
+                    <i data-lucide="arrow-left" class="w-4 h-4 inline mr-1"></i> Retour au site
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <section id="section-admin" class="section-page hidden pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-primary-900">Tableau de Bord</h2>
+                    <p class="text-gray-500">Bienvenue, Administrateur</p>
+                </div>
+                <button onclick="handleLogout()" class="bg-red-50 hover:bg-red-100 text-red-600 font-medium px-4 py-2 rounded-lg transition">
+                    <i data-lucide="log-out" class="w-4 h-4 inline mr-1"></i> Déconnexion
+                </button>
+            </div>
+
+            <!-- Admin Stats -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 bg-primary-50 rounded-xl flex items-center justify-center"><i data-lucide="building-2" class="w-5 h-5 text-primary-600"></i></div>
+                        <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">Actif</span>
+                    </div>
+                    <p class="text-2xl font-bold text-primary-900" id="adminStatHotels">0</p>
+                    <p class="text-gray-500 text-sm">Hôtels</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 bg-gold-500/10 rounded-xl flex items-center justify-center"><i data-lucide="users" class="w-5 h-5 text-gold-600"></i></div>
+                        <span class="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">Actif</span>
+                    </div>
+                    <p class="text-2xl font-bold text-primary-900" id="adminStatClients">0</p>
+                    <p class="text-gray-500 text-sm">Clients</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center"><i data-lucide="calendar-check" class="w-5 h-5 text-green-600"></i></div>
+                        <span class="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded-full">Total</span>
+                    </div>
+                    <p class="text-2xl font-bold text-primary-900" id="adminStatReservations">0</p>
+                    <p class="text-gray-500 text-sm">Réservations</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center"><i data-lucide="ticket" class="w-5 h-5 text-purple-600"></i></div>
+                        <span class="text-xs font-medium text-purple-600 bg-purple-50 px-2 py-1 rounded-full">Total</span>
+                    </div>
+                    <p class="text-2xl font-bold text-primary-900" id="adminStatBillets">0</p>
+                    <p class="text-gray-500 text-sm">Billets vendus</p>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                <div class="border-b border-gray-100">
+                    <nav class="flex overflow-x-auto">
+                        <button onclick="showAdminTab('hotels')" class="admin-tab px-6 py-4 text-sm font-medium text-primary-800 border-b-2 border-primary-800 whitespace-nowrap" data-tab="hotels">
+                            <i data-lucide="building-2" class="w-4 h-4 inline mr-1"></i> Hôtels
+                        </button>
+                        <button onclick="showAdminTab('clients')" class="admin-tab px-6 py-4 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:text-gray-700 whitespace-nowrap" data-tab="clients">
+                            <i data-lucide="users" class="w-4 h-4 inline mr-1"></i> Clients
+                        </button>
+                        <button onclick="showAdminTab('reservations')" class="admin-tab px-6 py-4 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:text-gray-700 whitespace-nowrap" data-tab="reservations">
+                            <i data-lucide="calendar-check" class="w-4 h-4 inline mr-1"></i> Réservations
+                        </button>
+                        <button onclick="showAdminTab('billets')" class="admin-tab px-6 py-4 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:text-gray-700 whitespace-nowrap" data-tab="billets">
+                            <i data-lucide="ticket" class="w-4 h-4 inline mr-1"></i> Billetterie
+                        </button>
+                        <button onclick="showAdminTab('voyages')" class="admin-tab px-6 py-4 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:text-gray-700 whitespace-nowrap" data-tab="voyages">
+                            <i data-lucide="globe" class="w-4 h-4 inline mr-1"></i> Voyages
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Hotels Tab -->
+                <div id="adminTab-hotels" class="admin-tab-content p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-primary-900">Gestion des Hôtels</h3>
+                        <button onclick="openHotelModal()" class="bg-gold-500 hover:bg-gold-600 text-primary-900 font-semibold px-4 py-2 rounded-lg transition text-sm">
+                            <i data-lucide="plus" class="w-4 h-4 inline mr-1"></i> Ajouter
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead><tr class="border-b border-gray-100">
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Hôtel</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Ville</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Étoiles</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Prix/nuit</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Statut</th>
+                                <th class="text-right py-3 px-4 font-medium text-gray-500">Actions</th>
+                            </tr></thead>
+                            <tbody id="adminHotelsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Clients Tab -->
+                <div id="adminTab-clients" class="admin-tab-content p-6 hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-primary-900">Gestion des Clients</h3>
+                        <button onclick="openClientModal()" class="bg-gold-500 hover:bg-gold-600 text-primary-900 font-semibold px-4 py-2 rounded-lg transition text-sm">
+                            <i data-lucide="plus" class="w-4 h-4 inline mr-1"></i> Ajouter
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead><tr class="border-b border-gray-100">
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Client</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Email</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Téléphone</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Réservations</th>
+                                <th class="text-right py-3 px-4 font-medium text-gray-500">Actions</th>
+                            </tr></thead>
+                            <tbody id="adminClientsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reservations Tab -->
+                <div id="adminTab-reservations" class="admin-tab-content p-6 hidden">
+                    <h3 class="text-lg font-bold text-primary-900 mb-6">Gestion des Réservations</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead><tr class="border-b border-gray-100">
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">ID</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Client</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Hôtel</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Dates</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Total</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Statut</th>
+                                <th class="text-right py-3 px-4 font-medium text-gray-500">Actions</th>
+                            </tr></thead>
+                            <tbody id="adminReservationsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Billets Tab -->
+                <div id="adminTab-billets" class="admin-tab-content p-6 hidden">
+                    <h3 class="text-lg font-bold text-primary-900 mb-6">Gestion Billetterie</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead><tr class="border-b border-gray-100">
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">ID</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Client</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Trajet</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Type</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Date</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Prix</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Statut</th>
+                                <th class="text-right py-3 px-4 font-medium text-gray-500">Actions</th>
+                            </tr></thead>
+                            <tbody id="adminBilletsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Voyages Tab -->
+                <div id="adminTab-voyages" class="admin-tab-content p-6 hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-primary-900">Voyages Organisés</h3>
+                        <button onclick="openVoyageAdminModal()" class="bg-gold-500 hover:bg-gold-600 text-primary-900 font-semibold px-4 py-2 rounded-lg transition text-sm">
+                            <i data-lucide="plus" class="w-4 h-4 inline mr-1"></i> Ajouter
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead><tr class="border-b border-gray-100">
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Voyage</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Destination</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Pays</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Durée</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Prix</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Promo</th>
+                                <th class="text-left py-3 px-4 font-medium text-gray-500">Places</th>
+                                <th class="text-right py-3 px-4 font-medium text-gray-500">Actions</th>
+                            </tr></thead>
+                            <tbody id="adminVoyagesTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODALS ==================== -->
+    
+    <!-- Hotel Reservation Modal -->
+    <div id="reservationModal" class="modal-overlay hidden">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <h3 class="font-display text-xl font-bold text-primary-900">Réserver cet Hôtel</h3>
+                <button onclick="closeModal('reservationModal')" class="text-gray-400 hover:text-gray-600"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <div class="p-6">
+                <div id="reservationHotelInfo" class="mb-6"></div>
+                <form onsubmit="submitReservation(event)">
+                    <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nom complet</label>
+                            <input type="text" id="resNom" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" id="resEmail" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
+                            <input type="tel" id="resTel" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nombre de personnes</label>
+                            <select id="resPersons" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none" onchange="updateReservationTotal()">
+                                <option value="1">1 personne</option><option value="2" selected>2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date d'arrivée</label>
+                            <input type="date" id="resDateFrom" required onchange="updateReservationTotal()" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date de départ</label>
+                            <input type="date" id="resDateTo" required onchange="updateReservationTotal()" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Notes spéciales</label>
+                        <textarea id="resNotes" rows="3" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none resize-none" placeholder="Demandes spéciales..."></textarea>
+                    </div>
+                    <div id="reservationTotal" class="bg-primary-50 rounded-xl p-4 mb-6 text-center">
+                        <p class="text-sm text-gray-500">Total estimé</p>
+                        <p class="text-2xl font-bold text-primary-800">0 DT</p>
+                    </div>
+                    <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-primary-900 font-bold py-3 rounded-xl transition">
+                        <i data-lucide="check" class="w-5 h-5 inline mr-2"></i> Confirmer la Réservation
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotel Add/Edit Modal -->
+    <div id="hotelModal" class="modal-overlay hidden">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <h3 class="font-display text-xl font-bold text-primary-900" id="hotelModalTitle">Ajouter un Hôtel</h3>
+                <button onclick="closeModal('hotelModal')" class="text-gray-400 hover:text-gray-600"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <div class="p-6">
+                <form onsubmit="saveHotel(event)">
+                    <input type="hidden" id="hotelEditId">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nom de l'hôtel</label>
+                            <input type="text" id="hotelName" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Ville</label>
+                                <select id="hotelCity" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                                    <option>Tunis</option><option>Hammamet</option><option>Sousse</option><option>Djerba</option><option>Monastir</option><option>Tozeur</option><option>Tabarka</option><option>Mahdia</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Étoiles</label>
+                                <select id="hotelStars" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                                    <option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Prix par nuit (DT)</label>
+                                <input type="number" id="hotelPrice" required min="0" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Chambres</label>
+                                <input type="number" id="hotelRooms" required min="1" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                            </div>
+                        </div>
+                        <!-- PROMO SECTION -->
+                        <div class="bg-gold-500/10 border border-gold-500/30 rounded-xl p-4">
+                            <div class="flex items-center gap-3 mb-3">
+                                <input type="checkbox" id="hotelEnPromo" value="1" class="w-4 h-4 accent-gold-500" onchange="document.getElementById('hotelPromoField').classList.toggle('hidden', !this.checked)">
+                                <label for="hotelEnPromo" class="text-sm font-semibold text-gold-700 cursor-pointer">🏷️ En Promotion</label>
+                            </div>
+                            <div id="hotelPromoField" class="hidden">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Prix promo / nuit (DT)</label>
+                                <input type="number" id="hotelPromoPrice" min="0" step="0.01" placeholder="Prix promotionnel..." class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-gold-500 outline-none">
+                            </div>
+                        </div>
+                        <!-- IMAGE UPLOAD -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">📷 Image de l'hôtel</label>
+                            <div id="hotelImagePreview" class="hidden mb-3">
+                                <img id="hotelImagePreviewImg" src="" alt="Aperçu" class="w-full h-40 object-cover rounded-xl border border-gray-200">
+                            </div>
+                            <input type="file" id="hotelImageFile" accept="image/jpeg,image/png,image/gif,image/webp" onchange="previewHotelImage(this)" class="w-full border border-gray-200 rounded-xl px-4 py-3 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-primary-800 file:text-white file:text-sm file:font-medium hover:file:bg-primary-900 cursor-pointer">
+                            <p class="text-xs text-gray-400 mt-1">Ou utilisez une URL :</p>
+                            <input type="url" id="hotelImageUrl" placeholder="https://exemple.com/image.jpg" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none mt-1">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                            <textarea id="hotelDesc" rows="3" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none resize-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Équipements (séparés par virgules)</label>
+                            <input type="text" id="hotelAmenities" placeholder="WiFi, Piscine, Spa..." class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Statut</label>
+                            <select id="hotelStatus" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                                <option value="active">Actif</option><option value="inactive">Inactif</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 mt-6">
+                        <button type="submit" class="flex-1 bg-primary-800 hover:bg-primary-900 text-white font-semibold py-3 rounded-xl transition">Enregistrer</button>
+                        <button type="button" onclick="closeModal('hotelModal')" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 rounded-xl transition">Annuler</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voyage Admin Add/Edit Modal -->
+    <div id="voyageAdminModal" class="modal-overlay hidden">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <h3 class="font-display text-xl font-bold text-primary-900" id="voyageAdminModalTitle">Ajouter un Voyage</h3>
+                <button onclick="closeModal('voyageAdminModal')" class="text-gray-400 hover:text-gray-600"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <div class="p-6">
+                <form onsubmit="saveVoyageAdmin(event)">
+                    <input type="hidden" id="voyageAdminEditId">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nom du voyage</label>
+                            <input type="text" id="voyageAdminName" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none" placeholder="Ex: Istanbul — Trésor du Bosphore">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Destination</label>
+                                <input type="text" id="voyageAdminDest" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none" placeholder="Ex: Istanbul">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Pays</label>
+                                <input type="text" id="voyageAdminCountry" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none" placeholder="Ex: Turquie">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Durée (jours)</label>
+                                <input type="number" id="voyageAdminDuration" min="1" value="7" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Prix / pers. (DT)</label>
+                                <input type="number" id="voyageAdminPrice" required min="0" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Places dispo</label>
+                                <input type="number" id="voyageAdminPlaces" min="1" value="30" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                            </div>
+                        </div>
+                        <!-- PROMO -->
+                        <div class="bg-gold-500/10 border border-gold-500/30 rounded-xl p-4">
+                            <div class="flex items-center gap-3 mb-3">
+                                <input type="checkbox" id="voyageAdminEnPromo" class="w-4 h-4 accent-gold-500" onchange="document.getElementById('voyageAdminPromoField').classList.toggle('hidden', !this.checked)">
+                                <label for="voyageAdminEnPromo" class="text-sm font-semibold text-gold-700 cursor-pointer">🏷️ En Promotion</label>
+                            </div>
+                            <div id="voyageAdminPromoField" class="hidden">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Prix promo / pers. (DT)</label>
+                                <input type="number" id="voyageAdminPromoPrice" min="0" step="0.01" placeholder="Prix promotionnel..." class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-gold-500 outline-none">
+                            </div>
+                        </div>
+                        <!-- IMAGE -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">📷 Image du voyage</label>
+                            <div id="voyageAdminImgPreview" class="hidden mb-3">
+                                <img id="voyageAdminImgPreviewSrc" src="" alt="Aperçu" class="w-full h-40 object-cover rounded-xl border border-gray-200">
+                            </div>
+                            <input type="file" id="voyageAdminImgFile" accept="image/jpeg,image/png,image/gif,image/webp" onchange="previewVoyageAdminImage(this)" class="w-full border border-gray-200 rounded-xl px-4 py-3 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-primary-800 file:text-white file:text-sm file:font-medium hover:file:bg-primary-900 cursor-pointer">
+                            <p class="text-xs text-gray-400 mt-1">Ou URL :</p>
+                            <input type="url" id="voyageAdminImgUrl" placeholder="https://exemple.com/image.jpg" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none mt-1">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                            <textarea id="voyageAdminDesc" rows="3" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none resize-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Inclus (séparés par virgules)</label>
+                            <input type="text" id="voyageAdminIncludes" placeholder="Vol, Hôtel 4★, Petit-déjeuner..." class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Statut</label>
+                            <select id="voyageAdminStatus" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                                <option value="active">Actif</option><option value="inactive">Inactif</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 mt-6">
+                        <button type="submit" class="flex-1 bg-primary-800 hover:bg-primary-900 text-white font-semibold py-3 rounded-xl transition">Enregistrer</button>
+                        <button type="button" onclick="closeModal('voyageAdminModal')" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 rounded-xl transition">Annuler</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Add/Edit Modal -->
+    <div id="clientModal" class="modal-overlay hidden">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+                <h3 class="font-display text-xl font-bold text-primary-900" id="clientModalTitle">Ajouter un Client</h3>
+                <button onclick="closeModal('clientModal')" class="text-gray-400 hover:text-gray-600"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <div class="p-6">
+                <form onsubmit="saveClient(event)">
+                    <input type="hidden" id="clientEditId">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nom complet</label>
+                            <input type="text" id="clientName" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" id="clientEmail" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
+                            <input type="tel" id="clientPhone" required class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Adresse</label>
+                            <input type="text" id="clientAddress" class="w-full border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-500 outline-none">
+                        </div>
+                    </div>
+                    <div class="flex gap-3 mt-6">
+                        <button type="submit" class="flex-1 bg-primary-800 hover:bg-primary-900 text-white font-semibold py-3 rounded-xl transition">Enregistrer</button>
+                        <button type="button" onclick="closeModal('clientModal')" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-3 rounded-xl transition">Annuler</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div id="chatWidget" class="fixed bottom-6 right-6 z-40">
+        <button onclick="toggleChat()" id="chatToggle" class="w-14 h-14 bg-primary-800 hover:bg-primary-900 text-white rounded-full shadow-lg flex items-center justify-center transition transform hover:scale-110">
+            <i data-lucide="message-circle" class="w-6 h-6"></i>
+        </button>
+        <div id="chatBox" class="hidden absolute bottom-16 right-0 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
+            <div class="bg-primary-800 text-white p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-gold-500 rounded-full flex items-center justify-center"><i data-lucide="headphones" class="w-4 h-4 text-primary-900"></i></div>
+                    <div><p class="font-semibold text-sm">Service Client</p><p class="text-xs text-white/70">En ligne</p></div>
+                </div>
+                <button onclick="toggleChat()" class="text-white/70 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="chatMessages" class="h-64 overflow-y-auto p-4 space-y-3 bg-gray-50">
+                <div class="flex gap-2">
+                    <div class="w-7 h-7 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0"><i data-lucide="bot" class="w-4 h-4 text-primary-600"></i></div>
+                    <div class="bg-white rounded-xl rounded-tl-none p-3 shadow-sm max-w-[80%]">
+                        <p class="text-sm text-gray-700">Bonjour! 👋 Comment puis-je vous aider?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 border-t border-gray-100 flex gap-2">
+                <input type="text" id="chatInput" onkeypress="if(event.key==='Enter')sendChatMessage()" placeholder="Votre message..." class="flex-1 border border-gray-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-primary-500 outline-none">
+                <button onclick="sendChatMessage()" class="bg-primary-800 hover:bg-primary-900 text-white rounded-xl px-3 py-2 transition"><i data-lucide="send" class="w-4 h-4"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 right-6 z-50 transform translate-x-full transition-transform duration-300">
+        <div class="bg-white rounded-xl shadow-xl border border-gray-100 p-4 flex items-center gap-3 min-w-[300px]">
+            <div id="toastIcon" class="w-10 h-10 rounded-full flex items-center justify-center"></div>
+            <div>
+                <p id="toastTitle" class="font-semibold text-sm"></p>
+                <p id="toastMsg" class="text-gray-500 text-xs"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="mainFooter" class="bg-primary-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="plane" class="w-6 h-6 text-gold-400"></i>
+                    <span class="font-display text-xl font-bold">Lina<span class="text-gold-400">Travel</span></span>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center gap-4 text-white/70 text-sm">
+                    <span class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i> Route Aéroport Oued Chaabouni km 3.5, Sfax</span>
+                    <span class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-gold-400"></i> +216 28 201 2035</span>
+                    <span class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-gold-400"></i> +216 51 521 112</span>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-6 pt-4 text-center text-white/40 text-sm">
+                <p>© 2024 Lina Travel. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="api-service.js"></script>
+    <script src="script.js"></script>
+<script src="https://deepsite.hf.co/deepsite-badge.js"></script>
+</body>
+</html>
